@@ -21,8 +21,7 @@ vets the files named, all of which must be in the same package.
 
 By directory:
 	go tool vet source/directory
-recursively descends the directory, vetting each file in isolation.
-Package-level type-checking is disabled, so the vetting is weaker.
+recursively descends the directory, vetting each package it finds.
 
 Vet's exit code is 2 for erroneous invocation of the tool, 1 if a
 problem was reported, and 0 otherwise. Note that the tool does not
@@ -51,6 +50,7 @@ with these names, disregarding case:
 	Fatal Fatalf
 	Log Logf
 	Panic Panicf Panicln
+The -printfuncs flag can be used to redefine this list.
 If the function name ends with an 'f', the function is assumed to take
 a format descriptor string in the manner of fmt.Printf. If not, vet
 complains about arguments that look like format descriptor strings.
@@ -151,6 +151,15 @@ there is a uintptr-typed word in memory that holds a pointer value,
 because that word will be invisible to stack copying and to the garbage
 collector.
 
+Unused result of certain function calls
+
+Flag: -unusedresult
+
+Calls to well-known functions and methods that return a value that is
+discarded.  By default, this includes functions like fmt.Errorf and
+fmt.Sprintf and methods like String and Error. The flags -unusedfuncs
+and -unusedstringmethods control the set.
+
 Shifts
 
 Flag: -shift
@@ -166,17 +175,17 @@ These flags configure the behavior of vet:
 	-v
 		Verbose mode
 	-printfuncs
-		A comma-separated list of print-like functions to supplement
-		the standard list.  Each entry is in the form Name:N where N
-		is the zero-based argument position of the first argument
-		involved in the print: either the format or the first print
-		argument for non-formatted prints.  For example,
-		if you have Warn and Warnf functions that take an
-		io.Writer as their first argument, like Fprintf,
+		A comma-separated list of print-like functions to supplement the
+		standard list.  Each entry is in the form Name:N where N is the
+		zero-based argument position of the first argument involved in the
+		print: either the format or the first print argument for non-formatted
+		prints.  For example, if you have Warn and Warnf functions that
+		take an io.Writer as their first argument, like Fprintf,
 			-printfuncs=Warn:1,Warnf:1
+		For more information, see the discussion of the -printf flag.
 	-shadowstrict
 		Whether to be strict about shadowing; can be noisy.
 	-test
 		For testing only: sets -all and -shadow.
 */
-package main
+package main // import "golang.org/x/tools/cmd/vet"

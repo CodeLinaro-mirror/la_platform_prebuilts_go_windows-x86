@@ -146,7 +146,7 @@ If the backing array of `s` is too small to fit all the given values a bigger
 array will be allocated. The returned slice will point to the newly allocated
 array.
 
-(To learn more about slices, read the [[http://golang.org/doc/articles/slices_usage_and_internals.html][Slices: usage and internals]] article.)
+(To learn more about slices, read the [[http://blog.golang.org/go-slices-usage-and-internals][Slices: usage and internals]] article.)
 
 .play moretypes/append.go
 
@@ -168,7 +168,7 @@ If you only want the index, drop the ", value" entirely.
 
 Implement `Pic`. It should return a slice of length `dy`, each element of which is a slice of `dx` 8-bit unsigned integers. When you run the program, it will display your picture, interpreting the integers as grayscale (well, bluescale) values.
 
-The choice of image is up to you. Interesting functions include `(x+y)/2`, `x*y`, and `x^y` (to compute the latter function, use [[http://golang.org/pkg/math/#Pow][`math.Pow`]]).
+The choice of image is up to you. Interesting functions include `(x+y)/2`, `x*y`, and `x^y`.
 
 (You need to use a loop to allocate each `[]uint8` inside the `[][]uint8`.)
 
@@ -217,6 +217,10 @@ Test that a key is present with a two-value assignment:
 If `key` is in `m`, `ok` is `true`. If not, `ok` is `false` and `elem` is the zero value for the map's element type.
 
 Similarly, when reading from a map if the key is not present the result is the zero value for the map's element type.
+
+_Note_: if `elem` or `ok` have not yet been declared you could use a short declaration form:
+
+	elem, ok := m[key]
 
 .play moretypes/mutating-maps.go
 

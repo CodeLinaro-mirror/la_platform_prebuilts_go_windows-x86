@@ -54,7 +54,7 @@ In this example, `add` takes two parameters of type `int`.
 
 Notice that the type comes _after_ the variable name.
 
-(For more about why types look the way they do, see the [[http://golang.org/doc/articles/gos_declaration_syntax.html][article on Go's declaration syntax]].)
+(For more about why types look the way they do, see the [[http://blog.golang.org/gos-declaration-syntax][article on Go's declaration syntax]].)
 
 .play basics/functions.go
 
@@ -88,7 +88,7 @@ These names should be used to document the meaning of the return values.
 
 A `return` statement without arguments returns the current values of the results. This is known as a "naked" return.
 
-Naked return statements should be used only in short function, as with the example shown here. They can harm readability in longer functions.
+Naked return statements should be used only in short functions, as with the example shown here. They can harm readability in longer functions.
 
 .play basics/named-results.go
 
@@ -140,6 +140,9 @@ The example shows variables of several types,
 and also that variable declarations may be "factored" into blocks,
 as with import statements.
 
+The `int`, `uint`, and `uintptr` types are usually 32 bits wide on 32-bit systems and 64 bits wide on 64-bit systems.
+When you need an integer value you should use `int` unless you have a specific reason to use a sized or unsigned integer type.
+
 .play basics/basic-types.go
 
 * Zero values
@@ -179,7 +182,7 @@ Try removing the `float64` or `int` conversions in the example and see what happ
 
 * Type inference
 
-When declaring a variable without specifying its type (using `var` without a type or the `:=` syntax), the variable's type is _inferred_ from the value on the right hand side.
+When declaring a variable without specifying an explicit type (either by using the `:=` syntax or `var`=` expression syntax), the variable's type is inferred from the value on the right hand side.
 
 When the right hand side of the declaration is typed, the new variable is of that same type:
 

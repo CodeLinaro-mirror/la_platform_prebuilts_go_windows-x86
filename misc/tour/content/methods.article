@@ -65,7 +65,7 @@ It also encourages the definition of precise interfaces, because you don't have 
 
 One of the most ubiquitous interfaces is [[//golang.org/pkg/fmt/#Stringer][`Stringer`]] defined by the [[//golang.org/pkg/fmt/][`fmt`]] package.
 
-	type Stringer struct {
+	type Stringer interface {
 		String() string
 	}
 
@@ -87,7 +87,7 @@ For instance, `IPAddr{1,`2,`3,`4}` should print as `"1.2.3.4"`.
 
 Go programs express error state with `error` values. 
 
-The `error` type is a built-in interface simliar to `fmt.Stringer`:
+The `error` type is a built-in interface similar to `fmt.Stringer`:
 
 	type error interface {
 		Error() string
@@ -111,7 +111,7 @@ A nil `error` denotes success; a non-nil `error` denotes failure.
 
 * Exercise: Errors
 
-Copy your `Sqrt` function from the earlier exercises and modify it to return an `error` value.
+Copy your `Sqrt` function from the [[/flowcontrol/8][earlier exercise]] and modify it to return an `error` value.
 
 `Sqrt` should return a non-nil error value when given a negative number, as it doesn't support complex numbers.
 

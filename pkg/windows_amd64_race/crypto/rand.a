@@ -1,13 +1,14 @@
 !<arch>
-__.PKGDEF       0           0     0     644     14922     `
-go object windows amd64 go1.4.2 X:precisestack
+__.PKGDEF       0           0     0     644     17481     `
+go object windows amd64 go1.5.1 X:none
+build id "b949ad2b1d16aeb715fb997e433436e730ecfe65"
 
 $$
 package rand
-	import sync "sync"
 	import runtime "runtime"
-	import errors "errors"
 	import io "io"
+	import errors "errors"
+	import sync "sync"
 	import os "os"
 	import syscall "syscall"
 	import big "math/big"
@@ -19,149 +20,280 @@ package rand
 	import rand "math/rand" // indirect
 	type @"math/rand".Source interface { Int63() (? int64); Seed(@"math/rand".seed int64) }
 	type @"math/rand".Rand struct { @"math/rand".src @"math/rand".Source }
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) ExpFloat64 () (? float64)
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) Float32 () (? float32)
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) Float64 () (? float64)
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) Int () (? int)
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) Int31 () (? int32)
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) Int31n (@"math/rand".nÂ·3 int32) (? int32)
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) Int63 () (? int64)
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) Int63n (@"math/rand".nÂ·3 int64) (? int64)
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) Intn (@"math/rand".nÂ·3 int) (? int)
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) NormFloat64 () (? float64)
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) Perm (@"math/rand".nÂ·3 int) (? []int)
-	func (@"math/rand".rÂ·1 *@"math/rand".Rand) Seed (@"math/rand".seedÂ·2 int64)
-	func (@"math/rand".rÂ·2 *@"math/rand".Rand) Uint32 () (? uint32)
-	type @"io".RuneScanner interface { ReadRune() (@"io".r rune, @"io".size int, @"io".err error); UnreadRune() (? error) }
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") ExpFloat64 () (? float64)
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") Float32 () (? float32)
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") Float64 () (? float64)
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") Int () (? int)
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") Int31 () (? int32)
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") Int31n (@"math/rand".nÂ·3 int32) (? int32)
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") Int63 () (? int64)
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") Int63n (@"math/rand".nÂ·3 int64) (? int64)
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") Intn (@"math/rand".nÂ·3 int) (? int)
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") NormFloat64 () (? float64)
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") Perm (@"math/rand".nÂ·3 int) (? []int)
+	func (@"math/rand".rÂ·1 *@"math/rand".Rand "esc:0x9") Seed (@"math/rand".seedÂ·2 int64)
+	func (@"math/rand".rÂ·2 *@"math/rand".Rand "esc:0x9") Uint32 () (? uint32)
+	type @"io".ByteScanner interface { ReadByte() (@"io".c byte, @"io".err error); UnreadByte() (? error) }
 	type @"math/big".nat []@"math/big".Word
 	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".add (@"math/big".xÂ·3 @"math/big".nat, @"math/big".yÂ·4 @"math/big".nat) (? @"math/big".nat)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".and (@"math/big".xÂ·3 @"math/big".nat "esc:0x0", @"math/big".yÂ·4 @"math/big".nat "esc:0x0") (? @"math/big".nat)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".andNot (@"math/big".xÂ·3 @"math/big".nat "esc:0x0", @"math/big".yÂ·4 @"math/big".nat "esc:0x0") (? @"math/big".nat)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x0") @"math/big".bit (@"math/big".iÂ·3 uint) (? uint) { var @"math/big".jÂ·4 int; ; @"math/big".jÂ·4 = int(@"math/big".iÂ·3 / 0x40); if @"math/big".jÂ·4 >= len(@"math/big".zÂ·2) { return 0x0 }; return uint(@"math/big".zÂ·2[@"math/big".jÂ·4] >> (@"math/big".iÂ·3 % 0x40) & @"math/big".Word(0x1)) }
-	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x0") @"math/big".bitLen () (? int)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x0") @"math/big".bytes (@"math/big".bufÂ·3 []byte "esc:0x0") (@"math/big".iÂ·1 int)
-	func (@"math/big".zÂ·1 @"math/big".nat "esc:0x0") @"math/big".clear ()
-	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x0") @"math/big".cmp (@"math/big".yÂ·3 @"math/big".nat "esc:0x0") (@"math/big".rÂ·1 int)
-	func (@"math/big".qÂ·1 @"math/big".nat) @"math/big".convertWords (@"math/big".sÂ·2 []byte "esc:0x0", @"math/big".charsetÂ·3 string "esc:0x0", @"math/big".bÂ·4 @"math/big".Word, @"math/big".ndigitsÂ·5 int, @"math/big".bbÂ·6 @"math/big".Word, @"math/big".tableÂ·7 []@"math/big".divisor "esc:0x0")
-	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x0") @"math/big".decimalString () (? string)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".and (@"math/big".xÂ·3 @"math/big".nat "esc:0x1", @"math/big".yÂ·4 @"math/big".nat "esc:0x1") (? @"math/big".nat)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".andNot (@"math/big".xÂ·3 @"math/big".nat "esc:0x9", @"math/big".yÂ·4 @"math/big".nat "esc:0x1") (? @"math/big".nat)
+	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x1") @"math/big".bit (@"math/big".iÂ·3 uint) (? uint) { var @"math/big".jÂ·4 uint; ; @"math/big".jÂ·4 = @"math/big".iÂ·3 / 0x40; if @"math/big".jÂ·4 >= uint(len(@"math/big".xÂ·2)) { return 0x0 }; return uint(@"math/big".xÂ·2[@"math/big".jÂ·4] >> (@"math/big".iÂ·3 % 0x40) & @"math/big".Word(0x1)) }
+	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x1") @"math/big".bitLen () (? int)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x1") @"math/big".bytes (@"math/big".bufÂ·3 []byte "esc:0x1") (@"math/big".iÂ·1 int)
+	func (@"math/big".zÂ·1 @"math/big".nat "esc:0x1") @"math/big".clear ()
+	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x1") @"math/big".cmp (@"math/big".yÂ·3 @"math/big".nat "esc:0x1") (@"math/big".rÂ·1 int)
+	func (@"math/big".qÂ·1 @"math/big".nat) @"math/big".convertWords (@"math/big".sÂ·2 []byte "esc:0x1", @"math/big".charsetÂ·3 string "esc:0x1", @"math/big".bÂ·4 @"math/big".Word, @"math/big".ndigitsÂ·5 int, @"math/big".bbÂ·6 @"math/big".Word, @"math/big".tableÂ·7 []@"math/big".divisor "esc:0x9")
+	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x9") @"math/big".decimalString () (? string)
 	func (@"math/big".zÂ·3 @"math/big".nat) @"math/big".div (@"math/big".z2Â·4 @"math/big".nat, @"math/big".uÂ·5 @"math/big".nat, @"math/big".vÂ·6 @"math/big".nat) (@"math/big".qÂ·1 @"math/big".nat, @"math/big".rÂ·2 @"math/big".nat)
-	func (@"math/big".zÂ·3 @"math/big".nat "esc:0x2") @"math/big".divLarge (@"math/big".uÂ·4 @"math/big".nat, @"math/big".uInÂ·5 @"math/big".nat, @"math/big".vÂ·6 @"math/big".nat) (@"math/big".qÂ·1 @"math/big".nat, @"math/big".rÂ·2 @"math/big".nat)
+	func (@"math/big".zÂ·3 @"math/big".nat "esc:0x12") @"math/big".divLarge (@"math/big".uÂ·4 @"math/big".nat, @"math/big".uInÂ·5 @"math/big".nat, @"math/big".vÂ·6 @"math/big".nat) (@"math/big".qÂ·1 @"math/big".nat, @"math/big".rÂ·2 @"math/big".nat)
 	func (@"math/big".zÂ·3 @"math/big".nat) @"math/big".divW (@"math/big".xÂ·4 @"math/big".nat, @"math/big".yÂ·5 @"math/big".Word) (@"math/big".qÂ·1 @"math/big".nat, @"math/big".rÂ·2 @"math/big".Word)
-	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".expNN (@"math/big".xÂ·3 @"math/big".nat, @"math/big".yÂ·4 @"math/big".nat "esc:0x0", @"math/big".mÂ·5 @"math/big".nat) (? @"math/big".nat)
-	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".expNNWindowed (@"math/big".xÂ·3 @"math/big".nat, @"math/big".yÂ·4 @"math/big".nat "esc:0x0", @"math/big".mÂ·5 @"math/big".nat) (? @"math/big".nat)
+	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".expNN (@"math/big".xÂ·3 @"math/big".nat, @"math/big".yÂ·4 @"math/big".nat "esc:0x1", @"math/big".mÂ·5 @"math/big".nat) (? @"math/big".nat)
+	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".expNNMontgomery (@"math/big".xÂ·3 @"math/big".nat, @"math/big".yÂ·4 @"math/big".nat "esc:0x1", @"math/big".mÂ·5 @"math/big".nat) (? @"math/big".nat)
+	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".expNNWindowed (@"math/big".xÂ·3 @"math/big".nat, @"math/big".yÂ·4 @"math/big".nat "esc:0x1", @"math/big".mÂ·5 @"math/big".nat) (? @"math/big".nat)
 	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".expWW (@"math/big".xÂ·3 @"math/big".Word, @"math/big".yÂ·4 @"math/big".Word) (? @"math/big".nat)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".make (@"math/big".nÂ·3 int) (? @"math/big".nat)
+	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x9") @"math/big".hexString () (? string)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".make (@"math/big".nÂ·3 int) (? @"math/big".nat)
 	func (@"math/big".xÂ·2 @"math/big".nat) @"math/big".modW (@"math/big".dÂ·3 @"math/big".Word) (@"math/big".rÂ·1 @"math/big".Word)
+	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".montgomery (@"math/big".xÂ·3 @"math/big".nat, @"math/big".yÂ·4 @"math/big".nat "esc:0x1", @"math/big".mÂ·5 @"math/big".nat, @"math/big".kÂ·6 @"math/big".Word, @"math/big".nÂ·7 int) (? @"math/big".nat)
 	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".mul (@"math/big".xÂ·3 @"math/big".nat, @"math/big".yÂ·4 @"math/big".nat) (? @"math/big".nat)
 	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".mulAddWW (@"math/big".xÂ·3 @"math/big".nat, @"math/big".yÂ·4 @"math/big".Word, @"math/big".rÂ·5 @"math/big".Word) (? @"math/big".nat)
 	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".mulRange (@"math/big".aÂ·3 uint64, @"math/big".bÂ·4 uint64) (? @"math/big".nat)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".norm () (? @"math/big".nat)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".or (@"math/big".xÂ·3 @"math/big".nat "esc:0x0", @"math/big".yÂ·4 @"math/big".nat "esc:0x0") (? @"math/big".nat)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".norm () (? @"math/big".nat)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".or (@"math/big".xÂ·3 @"math/big".nat "esc:0x9", @"math/big".yÂ·4 @"math/big".nat "esc:0x9") (? @"math/big".nat)
 	func (@"math/big".nÂ·2 @"math/big".nat) @"math/big".probablyPrime (@"math/big".repsÂ·3 int) (? bool)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".random (@"math/big".randÂ·3 *@"math/rand".Rand, @"math/big".limitÂ·4 @"math/big".nat "esc:0x0", @"math/big".nÂ·5 int) (? @"math/big".nat)
-	func (@"math/big".zÂ·4 @"math/big".nat) @"math/big".scan (@"math/big".rÂ·5 @"io".RuneScanner, @"math/big".baseÂ·6 int) (? @"math/big".nat, ? int, ? error)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".set (@"math/big".xÂ·3 @"math/big".nat "esc:0x0") (? @"math/big".nat)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".setBit (@"math/big".xÂ·3 @"math/big".nat "esc:0x0", @"math/big".iÂ·4 uint, @"math/big".bÂ·5 uint) (? @"math/big".nat)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".setBytes (@"math/big".bufÂ·3 []byte "esc:0x0") (? @"math/big".nat)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".setUint64 (@"math/big".xÂ·3 uint64) (? @"math/big".nat)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".setWord (@"math/big".xÂ·3 @"math/big".Word) (? @"math/big".nat)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".random (@"math/big".randÂ·3 *@"math/rand".Rand "esc:0x9", @"math/big".limitÂ·4 @"math/big".nat "esc:0x1", @"math/big".nÂ·5 int) (? @"math/big".nat)
+	func (@"math/big".zÂ·5 @"math/big".nat) @"math/big".scan (@"math/big".rÂ·6 @"io".ByteScanner, @"math/big".baseÂ·7 int, @"math/big".fracOkÂ·8 bool) (@"math/big".resÂ·1 @"math/big".nat, @"math/big".bÂ·2 int, @"math/big".countÂ·3 int, @"math/big".errÂ·4 error)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".set (@"math/big".xÂ·3 @"math/big".nat "esc:0x9") (? @"math/big".nat)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".setBit (@"math/big".xÂ·3 @"math/big".nat "esc:0x9", @"math/big".iÂ·4 uint, @"math/big".bÂ·5 uint) (? @"math/big".nat)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".setBytes (@"math/big".bufÂ·3 []byte "esc:0x1") (? @"math/big".nat)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".setUint64 (@"math/big".xÂ·3 uint64) (? @"math/big".nat)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".setWord (@"math/big".xÂ·3 @"math/big".Word) (? @"math/big".nat)
 	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".shl (@"math/big".xÂ·3 @"math/big".nat, @"math/big".sÂ·4 uint) (? @"math/big".nat)
 	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".shr (@"math/big".xÂ·3 @"math/big".nat, @"math/big".sÂ·4 uint) (? @"math/big".nat)
-	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x0") @"math/big".string (@"math/big".charsetÂ·3 string "esc:0x0") (? string)
+	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x1") @"math/big".sticky (@"math/big".iÂ·3 uint) (? uint)
+	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x9") @"math/big".string (@"math/big".charsetÂ·3 string "esc:0x1") (? string)
 	func (@"math/big".zÂ·2 @"math/big".nat) @"math/big".sub (@"math/big".xÂ·3 @"math/big".nat, @"math/big".yÂ·4 @"math/big".nat) (? @"math/big".nat)
-	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x0") @"math/big".trailingZeroBits () (? uint)
-	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x2") @"math/big".xor (@"math/big".xÂ·3 @"math/big".nat "esc:0x0", @"math/big".yÂ·4 @"math/big".nat "esc:0x0") (? @"math/big".nat)
+	func (@"math/big".xÂ·2 @"math/big".nat "esc:0x1") @"math/big".trailingZeroBits () (? uint)
+	func (@"math/big".zÂ·2 @"math/big".nat "esc:0x12") @"math/big".xor (@"math/big".xÂ·3 @"math/big".nat "esc:0x9", @"math/big".yÂ·4 @"math/big".nat "esc:0x9") (? @"math/big".nat)
 	import fmt "fmt" // indirect
 	type @"fmt".State interface { Flag(@"fmt".c int) (? bool); Precision() (@"fmt".prec int, @"fmt".ok bool); Width() (@"fmt".wid int, @"fmt".ok bool); Write(@"fmt".b []byte) (@"fmt".ret int, @"fmt".err error) }
 	type @"fmt".ScanState interface { Read(@"fmt".buf []byte) (@"fmt".n int, @"fmt".err error); ReadRune() (@"fmt".r rune, @"fmt".size int, @"fmt".err error); SkipSpace(); Token(@"fmt".skipSpace bool, @"fmt".f func(? rune) (? bool)) (@"fmt".token []byte, @"fmt".err error); UnreadRune() (? error); Width() (@"fmt".wid int, @"fmt".ok bool) }
 	type @"math/big".Int struct { @"math/big".neg bool; @"math/big".abs @"math/big".nat }
-	func (@"math/big".zÂ·2 *@"math/big".Int) Abs (@"math/big".xÂ·3 *@"math/big".Int "esc:0x0") (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Add (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) And (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) AndNot (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Binomial (@"math/big".nÂ·3 int64, @"math/big".kÂ·4 int64) (? *@"math/big".Int)
-	func (@"math/big".xÂ·2 *@"math/big".Int) Bit (@"math/big".iÂ·3 int) (? uint)
-	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x0") BitLen () (? int)
-	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x1") Bits () (? []@"math/big".Word) { return @"math/big".xÂ·2.@"math/big".abs }
-	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x0") Bytes () (? []byte)
-	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x0") Cmp (@"math/big".yÂ·3 *@"math/big".Int "esc:0x0") (@"math/big".rÂ·1 int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Div (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·3 *@"math/big".Int) DivMod (@"math/big".xÂ·4 *@"math/big".Int, @"math/big".yÂ·5 *@"math/big".Int, @"math/big".mÂ·6 *@"math/big".Int) (? *@"math/big".Int, ? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Exp (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int "esc:0x0", @"math/big".mÂ·5 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".xÂ·1 *@"math/big".Int "esc:0x0") Format (@"math/big".sÂ·2 @"fmt".State, @"math/big".chÂ·3 rune)
-	func (@"math/big".zÂ·2 *@"math/big".Int) GCD (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int, @"math/big".aÂ·5 *@"math/big".Int, @"math/big".bÂ·6 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) GobDecode (@"math/big".bufÂ·3 []byte "esc:0x0") (? error)
-	func (@"math/big".xÂ·3 *@"math/big".Int "esc:0x0") GobEncode () (? []byte, ? error)
-	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x0") Int64 () (? int64)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Lsh (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".nÂ·4 uint) (? *@"math/big".Int)
-	func (@"math/big".zÂ·3 *@"math/big".Int "esc:0x0") MarshalJSON () (? []byte, ? error)
-	func (@"math/big".zÂ·3 *@"math/big".Int "esc:0x0") MarshalText () (@"math/big".textÂ·1 []byte, @"math/big".errÂ·2 error)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Mod (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) ModInverse (@"math/big".gÂ·3 *@"math/big".Int, @"math/big".nÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Mul (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) MulRange (@"math/big".aÂ·3 int64, @"math/big".bÂ·4 int64) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Neg (@"math/big".xÂ·3 *@"math/big".Int "esc:0x0") (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Not (@"math/big".xÂ·3 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Or (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".xÂ·2 *@"math/big".Int) ProbablyPrime (@"math/big".nÂ·3 int) (? bool)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Quo (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·3 *@"math/big".Int) QuoRem (@"math/big".xÂ·4 *@"math/big".Int, @"math/big".yÂ·5 *@"math/big".Int, @"math/big".rÂ·6 *@"math/big".Int) (? *@"math/big".Int, ? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Rand (@"math/big".rndÂ·3 *@"math/rand".Rand, @"math/big".nÂ·4 *@"math/big".Int "esc:0x0") (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Rem (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Rsh (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".nÂ·4 uint) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Scan (@"math/big".sÂ·3 @"fmt".ScanState, @"math/big".chÂ·4 rune) (? error)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Set (@"math/big".xÂ·3 *@"math/big".Int "esc:0x0") (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) SetBit (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".iÂ·4 int, @"math/big".bÂ·5 uint) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x2") SetBits (@"math/big".absÂ·3 []@"math/big".Word) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) SetBytes (@"math/big".bufÂ·3 []byte "esc:0x0") (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) SetInt64 (@"math/big".xÂ·3 int64) (? *@"math/big".Int)
-	func (@"math/big".zÂ·3 *@"math/big".Int) SetString (@"math/big".sÂ·4 string, @"math/big".baseÂ·5 int) (? *@"math/big".Int, ? bool)
-	func (@"math/big".zÂ·2 *@"math/big".Int) SetUint64 (@"math/big".xÂ·3 uint64) (? *@"math/big".Int)
-	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x0") Sign () (? int) { if len(@"math/big".xÂ·2.@"math/big".abs) == 0x0 { return 0x0 }; if @"math/big".xÂ·2.@"math/big".neg { return -0x1 }; return 0x1 }
-	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x0") String () (? string)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Sub (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x0") Uint64 () (? uint64)
-	func (@"math/big".zÂ·2 *@"math/big".Int) UnmarshalJSON (@"math/big".textÂ·3 []byte) (? error)
-	func (@"math/big".zÂ·2 *@"math/big".Int) UnmarshalText (@"math/big".textÂ·3 []byte) (? error)
-	func (@"math/big".zÂ·2 *@"math/big".Int) Xor (@"math/big".xÂ·3 *@"math/big".Int, @"math/big".yÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·2 *@"math/big".Int) @"math/big".binaryGCD (@"math/big".aÂ·3 *@"math/big".Int, @"math/big".bÂ·4 *@"math/big".Int) (? *@"math/big".Int)
-	func (@"math/big".zÂ·4 *@"math/big".Int) @"math/big".scan (@"math/big".rÂ·5 @"io".RuneScanner, @"math/big".baseÂ·6 int) (? *@"math/big".Int, ? int, ? error)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Abs (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Add (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") And (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") AndNot (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Binomial (@"math/big".nÂ·3 int64, @"math/big".kÂ·4 int64) (? *@"math/big".Int)
+	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x9") Bit (@"math/big".iÂ·3 int) (? uint)
+	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x1") BitLen () (? int)
+	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x22") Bits () (? []@"math/big".Word) { return @"math/big".xÂ·2.@"math/big".abs }
+	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x1") Bytes () (? []byte)
+	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x1") Cmp (@"math/big".yÂ·3 *@"math/big".Int "esc:0x1") (@"math/big".rÂ·1 int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Div (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·3 *@"math/big".Int "esc:0x1a") DivMod (@"math/big".xÂ·4 *@"math/big".Int "esc:0x9", @"math/big".yÂ·5 *@"math/big".Int "esc:0x9", @"math/big".mÂ·6 *@"math/big".Int "esc:0x8a") (? *@"math/big".Int, ? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Exp (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x1", @"math/big".mÂ·5 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".xÂ·1 *@"math/big".Int "esc:0x9") Format (@"math/big".sÂ·2 @"fmt".State, @"math/big".chÂ·3 rune)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") GCD (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9", @"math/big".aÂ·5 *@"math/big".Int "esc:0x9", @"math/big".bÂ·6 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x9") GobDecode (@"math/big".bufÂ·3 []byte "esc:0x1") (? error)
+	func (@"math/big".xÂ·3 *@"math/big".Int "esc:0x1") GobEncode () (? []byte, ? error)
+	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x1") Int64 () (? int64) { var @"math/big".vÂ·3 int64; ; @"math/big".vÂ·3 = int64(@"math/big".low64(@"math/big".xÂ·2.@"math/big".abs)); if @"math/big".xÂ·2.@"math/big".neg { @"math/big".vÂ·3 = -@"math/big".vÂ·3 }; return @"math/big".vÂ·3 }
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Lsh (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".nÂ·4 uint) (? *@"math/big".Int)
+	func (@"math/big".zÂ·3 *@"math/big".Int "esc:0x9") MarshalJSON () (? []byte, ? error)
+	func (@"math/big".zÂ·3 *@"math/big".Int "esc:0x9") MarshalText () (@"math/big".textÂ·1 []byte, @"math/big".errÂ·2 error)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Mod (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") ModInverse (@"math/big".gÂ·3 *@"math/big".Int "esc:0x9", @"math/big".nÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") ModSqrt (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".pÂ·4 *@"math/big".Int) (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Mul (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") MulRange (@"math/big".aÂ·3 int64, @"math/big".bÂ·4 int64) (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Neg (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Not (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Or (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x9") ProbablyPrime (@"math/big".nÂ·3 int) (? bool)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Quo (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·3 *@"math/big".Int "esc:0x1a") QuoRem (@"math/big".xÂ·4 *@"math/big".Int "esc:0x9", @"math/big".yÂ·5 *@"math/big".Int "esc:0x9", @"math/big".rÂ·6 *@"math/big".Int "esc:0x8a") (? *@"math/big".Int, ? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Rand (@"math/big".rndÂ·3 *@"math/rand".Rand "esc:0x9", @"math/big".nÂ·4 *@"math/big".Int "esc:0x1") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Rem (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Rsh (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".nÂ·4 uint) (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x9") Scan (@"math/big".sÂ·3 @"fmt".ScanState, @"math/big".chÂ·4 rune) (? error)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Set (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") SetBit (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".iÂ·4 int, @"math/big".bÂ·5 uint) (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x12") SetBits (@"math/big".absÂ·3 []@"math/big".Word) (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") SetBytes (@"math/big".bufÂ·3 []byte "esc:0x1") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") SetInt64 (@"math/big".xÂ·3 int64) (? *@"math/big".Int)
+	func (@"math/big".zÂ·3 *@"math/big".Int "esc:0x1a") SetString (@"math/big".sÂ·4 string, @"math/big".baseÂ·5 int) (? *@"math/big".Int, ? bool)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") SetUint64 (@"math/big".xÂ·3 uint64) (? *@"math/big".Int)
+	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x1") Sign () (? int) { if len(@"math/big".xÂ·2.@"math/big".abs) == 0x0 { return 0x0 }; if @"math/big".xÂ·2.@"math/big".neg { return -0x1 }; return 0x1 }
+	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x9") String () (? string)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Sub (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".xÂ·2 *@"math/big".Int "esc:0x1") Uint64 () (? uint64) { return @"math/big".low64(@"math/big".xÂ·2.@"math/big".abs) }
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x9") UnmarshalJSON (@"math/big".textÂ·3 []byte) (? error)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x9") UnmarshalText (@"math/big".textÂ·3 []byte) (? error)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") Xor (@"math/big".xÂ·3 *@"math/big".Int "esc:0x9", @"math/big".yÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·2 *@"math/big".Int "esc:0x1a") @"math/big".binaryGCD (@"math/big".aÂ·3 *@"math/big".Int "esc:0x9", @"math/big".bÂ·4 *@"math/big".Int "esc:0x9") (? *@"math/big".Int)
+	func (@"math/big".zÂ·4 *@"math/big".Int "esc:0x1a") @"math/big".scan (@"math/big".rÂ·5 @"io".ByteScanner, @"math/big".baseÂ·6 int) (? *@"math/big".Int, ? int, ? error)
 	func @"".Prime (@"".randÂ·3 @"io".Reader, @"".bitsÂ·4 int) (@"".pÂ·1 *@"math/big".Int, @"".errÂ·2 error)
-	func @"".Int (@"".randÂ·3 @"io".Reader, @"".maxÂ·4 *@"math/big".Int "esc:0x0") (@"".nÂ·1 *@"math/big".Int, @"".errÂ·2 error)
+	func @"".Int (@"".randÂ·3 @"io".Reader, @"".maxÂ·4 *@"math/big".Int "esc:0x1") (@"".nÂ·1 *@"math/big".Int, @"".errÂ·2 error)
 	func @"".init ()
+	func @"math/big".low64 (@"math/big".zÂ·2 @"math/big".nat "esc:0x1") (? uint64) { if len(@"math/big".zÂ·2) == 0x0 { return 0x0 }; var @"math/big".vÂ·3 uint64; ; @"math/big".vÂ·3 = uint64(@"math/big".zÂ·2[0x0]); if false && len(@"math/big".zÂ·2) > 0x1 { @"math/big".vÂ·3 |= uint64(@"math/big".zÂ·2[0x1]) << 0x20 }; return @"math/big".vÂ·3 }
 
 $$
-_go_.6          0           0     0     644     24650     `
-go object windows amd64 go1.4.2 X:precisestack
+ _go_.o          0           0     0     644     24405     `
+go object windows amd64 go1.5.1 X:none
 
 !
-  go13ldio.aos.async.asyscall.aerrors.amath/big.a ş"".Read     †eH‹%(   H‹‰    H;awè    ëãHƒìPH‹\$PH‰$è    HÇD$x    HÇ„$€       H    H‰$è    H‹    H‰$H‹    H‰\$H‹\$XH‰\$H‹\$`H‰\$H‹\$hH‰\$ è    H‹D$(H‹T$0H‹L$8H‰D$pH‰T$@H‰T$xH‰L$HH‰Œ$€   è    HƒÄPÃ      .  0runtime.morestack_noctxt   V  *runtime.racefuncenter     "".Reader       runtime.raceread   ®  "".Reader   Ä "".Reader   ”  io.ReadFull   ô  (runtime.racefuncexit   `   "".autotmp_0001 type.error "".err @type.error "".n 0type.int "".b  type.[]uint8 ! ¡Ÿ Ğ (!Œ  * TgclocalsÂ·f6a6b475cb239e459c6e992ec7bc8a66 TgclocalsÂ·a310211a5d93ca643985188646602d0e   :c:/go/src/crypto/rand/rand.goş"".initÂ·1     †eH‹%(   H‹‰    H;awè    ëãHƒì@H‹\$@H‰$è    H    H‰$è    H‹D$H‰D$(H‰$HÇD$   è    H‹D$(HÇ     HÇ@    H‰D$(H‹    H‰D$ 1íH9ètHH    H‰$è    H    H‰$H‹L$(H‹D$ H‰D$0H‰D$H‰L$8H‰L$è    è    HƒÄ@ÃH    H‰$H    H‰\$H    H‰\$è    H‹\$H‰\$ ë„       .  0runtime.morestack_noctxt   V  *runtime.racefuncenter   d  "type."".rngReader   v  "runtime.newobject   ®  ,runtime.racewriterange   î  >go.itab.*"".rngReader.io.Reader   ”  "".Reader   ¦  "runtime.racewrite   ´  "".Reader   ‚  2runtime.writebarrieriface   Œ  (runtime.racefuncexit   ¤  $type.*"".rngReader   º  type.io.Reader   Ò  >go.itab.*"".rngReader.io.Reader   æ   runtime.typ2Itab    €  "".autotmp_0004 ?type.*uint8 "".autotmp_0003 /$type.*"".rngReader "".autotmp_0002  $type.*"".rngReader !€­€A  &  *,<.2 TgclocalsÂ·73423680ca5f2d7df4fe760a82d507fb TgclocalsÂ·7631dfd4f9ccf7ddc1d31dc466e1b4a8   Jc:/go/src/crypto/rand/rand_windows.goş("".(*rngReader).Read  €  ğeH‹%(   H‹‰    HD$ÀH;Awè    ëŞHìÀ   H‹œ$À   H‰$è    HÇ„$ğ       HÇ„$ø       H‹œ$È   H‰$Hƒ<$ „  Hƒ$è    H‹œ$È   H‰$è    H‹”$È   H‹Hƒû …%  H‰$Hƒ<$ „¸  HÇD$    HÇD$    ÇD$   »@  ğ‰\$è    H‹”$È   H‹L$ H‹D$(H‰„$¨   Hƒù H‰Œ$    „Â  H‰$Hƒ<$ „§  Hƒ$è    H    H‹+H‰l$`H‹kH‰l$hH‹„$    H‹œ$¨   H‰œ$ˆ   HÇD$@    HÇD$H    Hƒø H‰„$€   uG1É1ÀH‰L$@H‰D$HHÇ„$è       H‰Œ$°   H‰Œ$ğ   H‰„$¸   H‰„$ø   è    HÄÀ   ÃH    H‰$è    H‹D$H‰D$8H‰$è    H‹\$8H‰$Hƒ<$ „Ã   H‹\$`H‰\$H‹\$hH‰\$è    H‹\$8H‰$Hƒ$è    H‹\$8H‰$Hƒ<$ t{Hƒ$H‹œ$€   H‰\$H‹œ$ˆ   H‰\$è    H‹\$8H‰\$8H‹    1íH9ètH‹T$8H‰ÁH‰ĞéşşÿÿH    H‰$H    H‰\$H    H‰\$è    H‹D$ëÁ‰%    éyÿÿÿ‰%    é1ÿÿÿ‰%    éMşÿÿH‰$Hƒ<$ „‡  Hƒ$è    H‹Œ$Ø   Hƒù u1HÇ„$è       HÇ„$ğ       HÇ„$ø       è    HÄÀ   ÃH‰L$0H‹œ$È   H‰$è    H‹œ$È   H‹+H‰,$H‹\$0‰Û‰\$H‹œ$Ğ   Hƒ¼$Ø    †ğ  H‰\$è    H‹L$H‹T$ Hƒù „  H    H‹+H‰l$pH‹kH‰l$xH‰Œ$ğ   H‰”$ø   H‰”$˜   HÇD$P    HÇD$X    Hƒù H‰Œ$   uG1É1ÀH‰L$PH‰D$XHÇ„$è       H‰Œ$°   H‰Œ$ğ   H‰„$¸   H‰„$ø   è    HÄÀ   ÃH    H‰$è    H‹D$H‰D$8H‰$è    H‹\$8H‰$Hƒ<$ „Ã   H‹\$pH‰\$H‹\$xH‰\$è    H‹\$8H‰$Hƒ$è    H‹\$8H‰$Hƒ<$ t{Hƒ$H‹œ$   H‰\$H‹œ$˜   H‰\$è    H‹\$8H‰\$8H‹    1íH9ètH‹T$8H‰ÁH‰ĞéşşÿÿH    H‰$H    H‰\$H    H‰\$è    H‹D$ëÁ‰%    éyÿÿÿ‰%    é1ÿÿÿH‹œ$Ø   H‰œ$è   HÇ„$ğ       HÇ„$ø       è    HÄÀ   Ãè    ‰%    émıÿÿ‰%    é<ûÿÿ‰%    éñúÿÿN      8  0runtime.morestack_noctxt   l  *runtime.racefuncenter   Ş  $sync.(*Mutex).Lock   €   runtime.raceread   ˜  6syscall.CryptAcquireContext   ¢  (sync.(*Mutex).Unlock   °  >go.string."CryptAcquireContext"   À  (runtime.racefuncexit   Ş  (type.os.SyscallError   ğ  "runtime.newobject   –  "runtime.racewrite   ğ  4runtime.writebarrierstring   –  "runtime.racewrite   ş  2runtime.writebarrieriface    	  <go.itab.*os.SyscallError.error   Ü	  *type.*os.SyscallError   ò	  type.error   Š
-  <go.itab.*os.SyscallError.error   
-   runtime.typ2Itab   ¦  (sync.(*Mutex).Unlock   ”  (runtime.racefuncexit   Ğ   runtime.raceread   Æ  ,syscall.CryptGenRandom   ü  4go.string."CryptGenRandom"   Œ  (runtime.racefuncexit   ª  (type.os.SyscallError   ¼  "runtime.newobject   â  "runtime.racewrite   ¼  4runtime.writebarrierstring   â  "runtime.racewrite   Ê  2runtime.writebarrieriface   ì  <go.itab.*os.SyscallError.error   ¨  *type.*os.SyscallError   ¾  type.error   Ö  <go.itab.*os.SyscallError.error   ê   runtime.typ2Itab   ‚  (runtime.racefuncexit   œ  $runtime.panicindex   p€  2"".autotmp_0021  type.error "".autotmp_0020  type.*uint8 "".autotmp_0019  type.error "".autotmp_0018  *type.*os.SyscallError "".autotmp_0017  type.error "".autotmp_0015  type.error "".autotmp_0014 *type.*os.SyscallError "".autotmp_0013  type.int "".autotmp_0012  *type.*os.SyscallError "".autotmp_0011  type.error "".autotmp_0010  type.int "".autotmp_0009 Ÿtype.int "".autotmp_0008  *type.*os.SyscallError "".autotmp_0007 type.error "".~r0 ßtype.error os.errÂ·3 _type.error os.syscallÂ·2 Ÿtype.string "".~r0 ÿtype.error os.errÂ·3 type.error os.syscallÂ·2 ¿type.string "".err ?type.error "".err Ptype.error "".n @type.int "".b type.[]uint8 "".r  $type.*"".rngReader D)€‚ÿ€éÿ€ûÿ€ºÿ€3 € v6R!&QŠ!$[
-Š#$('(	 T 5Û
--G”	7Ş-Gœ3 TgclocalsÂ·e592ea1b2d39b9f5e213b58152798333 TgclocalsÂ·909e4c44977f094d940cb0c020e6d2ab   Jc:/go/src/crypto/rand/rand_windows.goş"".Prime  €!  ø eH‹%(   H‹‰    HD$H;Awè    ëŞHìğ   H‹œ$ğ   H‰$è    H‹Œ$  HÇ„$      HÇ„$       HÇ„$      Hƒù0  H    H‹+H‰¬$    H‹kH‰¬$¨   HÇ„$       HÇ„$˜       H    H‰$è    H‹D$H‰„$ˆ   H‰$è    H‹œ$ˆ   H‰$Hƒ<$ „±   H‹œ$    H‰\$H‹œ$¨   H‰\$è    H‹œ$ˆ   H‰œ$ˆ   H‹    1íH9ètEH‹Œ$ˆ   H‰„$°   H‰Œ$¸   H‰„$   H‰„$  H‰Œ$˜   H‰Œ$   è    HÄğ   ÃH    H‰$H    H‰\$H    H‰\$è    H‹D$ëŒ‰%    éCÿÿÿH‰ÈHÁø?HƒàH‰ËHÃHƒãH)ÃH‰\$`Hƒû u	HÇD$`   H‰ËHƒÃH‰ØHÁû?HÁë=HÃHÁûH‰ØH    H‰$H‰D$H‰D$è    H‹T$H‹L$ H‹D$(H‰”$À   H‰Œ$È   H‰„$Ğ   H    H‰$è    H‹\$H‰œ$  H    H‰$è    H‹\$H‰\$xH‹œ$ø   H‰$H‹œ$   H‰\$H‹œ$À   H‰\$H‹œ$È   H‰\$H‹œ$Ğ   H‰\$ è    H‹D$0H‹\$8H‰œ$   Hƒø H‰„$  tHÇ„$      è    HÄğ   ÃH‹œ$À   Hƒ¼$È    †@  H‰$è    H‹Œ$À   H‹„$È   Hƒø †  ¶)@ˆl$GHƒø †ı  H‰$è    H‹t$`H‹œ$À   H‹„$È   H‰ÚHƒø †Ë  HÇÅ   H‰ñHƒş@ƒ°  HÓåHÿÍD¶D$GL!Å@ˆ+Hƒş‚b  Hƒø †Q  H‰$è    H‹Œ$À   H‹„$È   Hƒø †'  ¶)@ˆl$GHƒø †  H‰$è    H‹œ$À   H‹„$È   H‰ÚHƒø †á  H‹L$`HƒéHÇÅ   HƒùƒÀ  HÓåD¶D$GL	Å@ˆ+H‰ÁHÿÉH‰L$pH9Áƒ–  H
-H‰$è    H‹”$À   H‹Œ$È   H‹D$pH9Èƒd  H¶+@ˆl$GH9ÈƒH  HH‰$è    H‹Œ$À   H‹„$È   H‹l$pH9Åƒ  H)¶l$GHƒÍ@ˆ+H‹œ$  H‰$H‰L$H‰D$H‹œ$Ğ   H‰\$è    H    H‰$è    H‹\$xH‰$H‹œ$  H‰\$H‹    H‰\$è    H‹\$xH‰$è    H‹\$H‰\$H1ÀH=   ƒ  H‹\$HH‰D$XHÃH‰\$PH    H‰$è    H‹    H‹    H‹    H‰œ$è   1ÀH‰Œ$à   H‰L$pH‰”$Ø   H‰ÑH‰D$hH‹l$pH9è}oH‰Œ$€   H‰$è    H‹¼$€   H‹D$P¶/@¶İH‰Æ1ÒH÷óHƒú uH‹œ$  HƒûÆ   @¶İH9ó…¹   H‰ùHÿÁH‹D$hHÿÀH‰D$hH‹l$pH9è|‘H‹\$XHƒû v8H‹\$xH‰$H‹\$XH‰\$è    H‹„$  H‰$H‰D$H‹\$xH‰\$è    H‹œ$  H‰$HÇD$   è    ¶\$€û t0H‹œ$  H‰$è    H‹\$H‹¬$  H9ëuè    HÄğ   ÃéÆûÿÿH‹D$XHƒÀésşÿÿè    è    è    è    1íé9ıÿÿè    è    è    è    Hƒø †!  H‰$è    H‹Œ$À   H‹„$È   Hƒø †÷   ¶)@ˆl$GHƒø †Ş   H‰$è    H‹”$À   H‹„$È   Hƒø †´   ¶l$GHƒÍ@ˆ*Hƒø´üÿÿH‰ÓHƒø†Š   HÿÃH‰$è    H‹œ$À   H‹„$È   H‰ÙHƒøv^HÿÃ¶+@ˆl$GH‰ËHƒøvCHÿÃH‰$è    H‹œ$À   H‹„$È   H‰ÚHƒøvHÿÃ¶l$GHÍ€   @ˆ+é2üÿÿè    è    è    è    è    è    è    è    1íéIûÿÿè    è    è    è    Š      8  0runtime.morestack_noctxt   l  *runtime.racefuncenter   æ  tgo.string."crypto/rand: prime size must be at least 2-bit"   Ò  .type.errors.errorString   ä  "runtime.newobject     "runtime.racewrite   ü  4runtime.writebarrierstring   ª  Bgo.itab.*errors.errorString.error   ²  (runtime.racefuncexit   Ğ  0type.*errors.errorString   æ  type.error   ş  Bgo.itab.*errors.errorString.error   ’   runtime.typ2Itab   Ö  type.[]uint8   ü  "runtime.makeslice   Ø  "type.math/big.Int   ê  "runtime.newobject   ’	  "type.math/big.Int   ¤	  "runtime.newobject   Â
-  io.ReadFull   ¤  (runtime.racefuncexit   ô   runtime.raceread   Ş  "runtime.racewrite   ¨   runtime.raceread   ’  "runtime.racewrite   à   runtime.raceread   à  "runtime.racewrite   Œ  0math/big.(*Int).SetBytes   š  *"".smallPrimesProduct   ¬   runtime.raceread   æ  *"".smallPrimesProduct   ú  &math/big.(*Int).Mod   –  ,math/big.(*Int).Uint64   ø  "".smallPrimes   Š   runtime.raceread   ˜  "".smallPrimes   ¦ "".smallPrimes   ´  "".smallPrimes   ¸   runtime.raceread   º  2math/big.(*Int).SetUint64   ú  &math/big.(*Int).Add   ®  :math/big.(*Int).ProbablyPrime   ä  ,math/big.(*Int).BitLen   ’  (runtime.racefuncexit   Ò  $runtime.panicindex   à  $runtime.panicindex   î  $runtime.panicindex   ü  $runtime.panicindex   ˜  $runtime.panicindex   ¦  $runtime.panicindex   ´  $runtime.panicindex   Â  $runtime.panicindex   ì   runtime.raceread   Ö  "runtime.racewrite   è   runtime.raceread   Ú  "runtime.racewrite   Ä  $runtime.panicindex   Ò  $runtime.panicindex   à  $runtime.panicindex   î  $runtime.panicindex   ü  $runtime.panicindex   Š   $runtime.panicindex   ˜   $runtime.panicindex   ¦   $runtime.panicindex   Â   $runtime.panicindex   Ğ   $runtime.panicindex   Ş   $runtime.panicindex   ì   $runtime.panicindex   `à  H"".autotmp_0050  type.uint8 "".autotmp_0049  type.*uint8 "".autotmp_0048  type.int "".autotmp_0047  type.int "".autotmp_0046  type.int "".autotmp_0045  type.int "".autotmp_0044 type.int "".autotmp_0043 ßtype.*uint8 "".autotmp_0042 type.error "".autotmp_0041 Ï0type.*errors.errorString "".autotmp_0040  type.int "".autotmp_0038  type.uint64 "".autotmp_0037  type.[]uint8 "".autotmp_0035  type.uint8 "".autotmp_0034 ÿtype.int "".autotmp_0033  type.int "".autotmp_0032  type.uint8 "".autotmp_0031  type.int "".autotmp_0030  type.uint8 "".autotmp_0029  type.uint8 "".autotmp_0028 Ñtype.uint8 "".autotmp_0027  $type.*math/big.Int "".autotmp_0025 /type.[]uint8 "".autotmp_0024  0type.*errors.errorString "".~r0 ¿type.error errors.textÂ·2 Ÿtype.string "".m ¿type.uint64 "".delta ¯type.uint64 "".mod Ïtype.uint64 "".bigMod ï$type.*math/big.Int "".bytes _type.[]uint8 "".b Ÿtype.uint "".err @type.error "".p 0$type.*math/big.Int "".bits  type.int "".rand  type.io.Reader 8)à»ßàøßà¶ßà« À Î@)ˆ‡$
-è„;	]Wba
+  go13ldio.aos.async.asyscall.aerrors.amath/big.a ş"".Read     ŒeH‹%(   H‹‰    H;a†¢   HƒìPH‹\$PH‰$è    1Û1ÛH‰\$xH‰œ$€   H    H‰$è    H‹    H‰$H‹    H‰\$H‹\$XH‰\$H‹\$`H‰\$H‹\$hH‰\$ è    H‹D$(H‹T$0H‹L$8H‰D$pH‰T$@H‰T$xH‰L$HH‰Œ$€   è    HƒÄPÃè    é:ÿÿÿ      P
+  *runtime.racefuncenter   €  "".Reader   ’
+   runtime.raceread      "".Reader   ¶ "".Reader   †
+  io.ReadFull   æ
+  (runtime.racefuncexit   ú
+  0runtime.morestack_noctxt   `   "".autotmp_0001 type.error "".err @type.error "".n 0type.int "".b  type.[]uint8  Ÿ  Ğ ,  '‹ TgclocalsÂ·385909f76d6de739e72f24698b953b71 TgclocalsÂ·c55cf99de9cdd8c8202a466952fa1a45   JC:/workdir/go/src/crypto/rand/rand.goş"".init.1  À  ºeH‹%(   H‹‰    H;a†ù   Hƒì@H‹\$@H‰$è    H    H‰$è    H‹D$H‰D$(H‰$HÇD$   è    H‹D$(1íH‰(‰h‰hH‰D$(H‹    H‰D$ 1íH9èt\H    H‰$è    H‹L$(H‹D$ H‰D$0H‰    H‰L$8€=     uH‰    è    HƒÄ@ÃH-    H‰,$H‰L$è    ëßH    H‰$H    H‰\$H    H‰\$è    H‹\$H‰\$ émÿÿÿè    éãşÿÿ&      P
+  *runtime.racefuncenter   ^  "type."".rngReader   p
+  "runtime.newobject   ¨
+  ,runtime.racewriterange   à  >go.itab.*"".rngReader.io.Reader   †  "".Reader   ˜
+  "runtime.racewrite   Ä  "".Reader   Ú 6runtime.writeBarrierEnabled   î "".Reader   ø
+  (runtime.racefuncexit    "".Reader   ¬
+  .runtime.writebarrierptr   ¾  $type.*"".rngReader   Ô  type.io.Reader   ì  >go.itab.*"".rngReader.io.Reader   €
+   runtime.typ2Itab   ¨
+  0runtime.morestack_noctxt    €  "".autotmp_0006 ?type.*uint8 "".autotmp_0005 /$type.*"".rngReader "".autotmp_0004  $type.*"".rngReader €¦€[   &   ',80D! TgclocalsÂ·7d2d5fca80364273fb07d5820a76fef4 TgclocalsÂ·0b54e40361ced91ab254ee60980e804a   ZC:/workdir/go/src/crypto/rand/rand_windows.goş("".(*rngReader).Read     šeH‹%(   H‹‰    HD$ÀH;A†$  HìÀ   H‹œ$À   H‰$è    1Û1ÛH‰œ$ğ   H‰œ$ø   H‹œ$È   H‰$Hƒ<$ „Õ  Hƒ$è    H‹œ$È   H‰$è    H‹”$È   H‹Hƒû …  H‰$Hƒ<$ „Š  HÇD$    HÇD$    ÇD$   »@  ğ‰\$è    H‹”$È   H‹L$ H‹D$(H‰„$¨   H‰Œ$    Hƒù „±  H‰$Hƒ<$ „–  Hƒ$è    H    H‰\$`HÇD$h   H‹„$    H‹œ$¨   H‰œ$ˆ   1ÛH‰\$@H‰\$HH‰„$€   Hƒø uH1ÉH‰ÈH‰L$@H‰D$HHÇ„$è       H‰Œ$°   H‰Œ$ğ   H‰„$¸   H‰„$ø   è    HÄÀ   ÃH    H‰$è    H‹D$H‰D$8H‰$è    H‹\$8H‹l$hH‰kH‹l$`€=     …§   H‰+H‹\$8H‰$Hƒ$è    H‹\$8H‹¬$€   H‰kH‹¬$ˆ   €=     u[H‰kH‹\$8H‰\$8H‹    1íH9ètH‹T$8H‰ÁH‰ĞéÿÿÿH    H‰$H    H‰\$H    H‰\$è    H‹D$ëÁLCL‰$H‰l$è    ë•H‰$H‰l$è    éIÿÿÿ‰%    é^şÿÿH‰$Hƒ<$ „j  Hƒ$è    H‹Œ$Ø   Hƒù u+HÇ„$è       1ÛH‰œ$ğ   H‰œ$ø   è    HÄÀ   ÃH‰L$0H‹œ$È   H‰$è    H‹œ$È   H‹+H‰,$H‹\$0‰Û‰\$H‹œ$Ğ   Hƒ¼$Ø    †Ù  H‰\$è    H‹L$H‹T$ Hƒù „Œ  H    H‰\$pHÇD$x   H‰Œ$ğ   H‰”$ø   H‰”$˜   1ÛH‰\$PH‰\$XH‰Œ$   Hƒù uH1ÉH‰ÈH‰L$PH‰D$XHÇ„$è       H‰Œ$°   H‰Œ$ğ   H‰„$¸   H‰„$ø   è    HÄÀ   ÃH    H‰$è    H‹D$H‰D$8H‰$è    H‹\$8H‹l$xH‰kH‹l$p€=     …§   H‰+H‹\$8H‰$Hƒ$è    H‹\$8H‹¬$   H‰kH‹¬$˜   €=     u[H‰kH‹\$8H‰\$8H‹    1íH9ètH‹T$8H‰ÁH‰ĞéÿÿÿH    H‰$H    H‰\$H    H‰\$è    H‹D$ëÁLCL‰$H‰l$è    ë•H‰$H‰l$è    éIÿÿÿH‹œ$Ø   H‰œ$è   1ÛH‰œ$ğ   H‰œ$ø   è    HÄÀ   Ãè    ‰%    éŠıÿÿ‰%    éjûÿÿ‰%    éûÿÿè    é³úÿÿV      f
+  *runtime.racefuncenter   Ğ
+  $sync.(*Mutex).Lock   ò
+   runtime.raceread   Š
+  6syscall.CryptAcquireContext   ”
+  (sync.(*Mutex).Unlock   ¢  >go.string."CryptAcquireContext"   ¢
+  (runtime.racefuncexit   À  (type.os.SyscallError   Ò
+  "runtime.newobject   ø
+  "runtime.racewrite   ª 6runtime.writeBarrierEnabled   ä
+  "runtime.racewrite   ¢ 6runtime.writeBarrierEnabled   Ò  <go.itab.*os.SyscallError.error   	  *type.*os.SyscallError   ¤	  type.error   ¼	  <go.itab.*os.SyscallError.error   Ğ	
+   runtime.typ2Itab   ‚
+
+  .runtime.writebarrierptr   ¢
+
+  .runtime.writebarrierptr   ö
+
+  (sync.(*Mutex).Unlock   Ø
+  (runtime.racefuncexit   ”
+   runtime.raceread   Š
+  ,syscall.CryptGenRandom   À  4go.string."CryptGenRandom"   À
+  (runtime.racefuncexit   Ş  (type.os.SyscallError   ğ
+  "runtime.newobject   –
+  "runtime.racewrite   È 6runtime.writeBarrierEnabled   ‚
+  "runtime.racewrite   À 6runtime.writeBarrierEnabled   ğ  <go.itab.*os.SyscallError.error   ¬  *type.*os.SyscallError   Â  type.error   Ú  <go.itab.*os.SyscallError.error   î
+   runtime.typ2Itab    
+  .runtime.writebarrierptr   À
+  .runtime.writebarrierptr   ˜
+  (runtime.racefuncexit   ²
+  $runtime.panicindex   ˆ
+  0runtime.morestack_noctxt   p€  2"".autotmp_0023  type.error "".autotmp_0022  type.*uint8 "".autotmp_0021  type.error "".autotmp_0020  *type.*os.SyscallError "".autotmp_0019  type.error "".autotmp_0017  type.error "".autotmp_0016 *type.*os.SyscallError "".autotmp_0015  type.int "".autotmp_0014  *type.*os.SyscallError "".autotmp_0013  type.error "".autotmp_0012  type.int "".autotmp_0011 Ÿtype.int "".autotmp_0010  *type.*os.SyscallError "".autotmp_0009 type.error "".~r0 ßtype.error os.errÂ·3 _type.error os.syscallÂ·2 Ÿtype.string "".~r0 ÿtype.error os.errÂ·3 type.error os.syscallÂ·2 ¿type.string "".err ?type.error "".err Ptype.error "".n @type.int "".b type.[]uint8 "".r  $type.*"".rngReader D&€öÿ€Úÿ€óÿ€«ÿ€8 Ğ
+ z6K!&Q‚…![
+‚#$…"'(	 X 2×‡
+6v)*1Ö6v),8 TgclocalsÂ·21a74587a0e3bf35ab964cc3397ccde9 TgclocalsÂ·21c30a6acdde3c2786a1f333cd766a16   ZC:/workdir/go/src/crypto/rand/rand_windows.goş"".Prime  À#  ¸#eH‹%(   H‹‰    H„$PÿÿÿH;A†°  Hì0  H‹œ$0  H‰$è    H‹Œ$H  1Û1ÛH‰œ$X  H‰œ$`  HÇ„$P      Hƒù$  H    H‰œ$¨   HÇ„$°   .   1ÛH‰œ$˜   H‰œ$    H    H‰$è    H‹D$H‰„$   H‰$è    H‹œ$   H‹¬$°   H‰kH‹¬$¨   €=     …•   H‰+H‹œ$   H‰œ$   H‹    1íH9ètEH‹Œ$   H‰„$¸   H‰Œ$À   H‰„$˜   H‰„$X  H‰Œ$    H‰Œ$`  è    HÄ0  ÃH    H‰$H    H‰\$H    H‰\$è    H‹D$ëŒH‰$H‰l$è    é[ÿÿÿH‰ÈHÁø?HƒàH‰ËHÃHƒãH)ÃH‰\$`Hƒû u	HÇD$`   H‰ËHƒÃH‰ØHÁû?HÁë=HÃHÁûH‰ØH    H‰$H‰D$H‰D$è    H‹T$H‹L$ H‹D$(H‰”$à   H‰Œ$è   H‰„$ğ   H    H‰$è    H‹\$H‰œ$P  1Ûˆœ$  H‰œ$  H‰œ$   H‰œ$(  Hœ$  H‰œ$€   H‹œ$8  H‰$H‹œ$@  H‰\$H‹œ$à   H‰\$H‹œ$è   H‰\$H‹œ$ğ   H‰\$ è    H‹D$0H‹L$8H‰Œ$`  H‰„$X  Hƒø tHÇ„$P      è    HÄ0  ÃH‹œ$à   Hƒ¼$è    †Ï  H‰$è    H‹Œ$à   H‹„$è   Hƒø †¥  ¶)@ˆl$GHƒø †Œ  H‰$è    H‹t$`H‹œ$à   H‹„$è   H‰ÚHƒø †Z  HÇÅ   H‰ñHƒş@ƒ?  HÓåHÿÍD¶D$GL!Å@ˆ+Hƒş‚ñ  Hƒø †à  H‰$è    H‹Œ$à   H‹„$è   Hƒø †¶  ¶)@ˆl$GHƒø †  H‰$è    H‹œ$à   H‹„$è   H‰ÚHƒø †p  H‹L$`HƒéHÇÅ   HƒùƒO  HÓåD¶D$GL	Å@ˆ+H‰ÁHÿÉH‰L$pH9Áƒ%  H
+H‰$è    H‹”$à   H‹Œ$è   H‹D$pH9Èƒó  H¶+@ˆl$GH9Èƒ×  HH‰$è    H‹Œ$à   H‹„$è   H‹l$pH9Åƒ¥  H)¶l$GHƒÍ@ˆ+H‹œ$P  H‰$H‰L$H‰D$H‹œ$ğ   H‰\$è    H    H‰$è    H‹œ$€   H‰$H‹œ$P  H‰\$H‹    H‰\$è    H‹„$€   H‰D$xH‰$Hƒ$è    H‹\$xHƒû „  H‹SH‰”$È   H‹CH‹kH‰¬$Ø   H‰„$Ğ   Hƒø …œ  1ÀH‰D$H1ÀH=   ƒ   H‹\$HH‰D$XHÃH‰\$PH    H‰$è    H‹    H‹    H‹    H‰œ$  1ÀH‰Œ$   H‰L$hH‰”$ø   H‰ÑH‰D$pH‹l$hH9è}oH‰Œ$ˆ   H‰$è    H‹¼$ˆ   H‹D$P¶/@¶İH‰Æ1ÒH÷óHƒú uH‹œ$H  HƒûÌ   @¶İH9ó…¿   H‰ùHÿÁH‹D$pHÿÀH‰D$pH‹l$hH9è|‘H‹\$XHƒû v>H‹œ$€   H‰$H‹\$XH‰\$è    H‹„$P  H‰$H‰D$H‹œ$€   H‰\$è    H‹œ$P  H‰$HÇD$   è    ¶\$€û t0H‹œ$P  H‰$è    H‹\$H‹¬$H  H9ëuè    HÄ0  ÃévûÿÿH‹D$XHƒÀémşÿÿHƒø v+H‰$è    H‹œ$È   Hƒ¼$Ğ    vH‹é<şÿÿè    è    ‰é÷ıÿÿè    è    è    è    1íéªüÿÿè    è    è    è    Hƒø †!  H‰$è    H‹Œ$à   H‹„$è   Hƒø †÷   ¶)@ˆl$GHƒø †Ş   H‰$è    H‹”$à   H‹„$è   Hƒø †´   ¶l$GHƒÍ@ˆ*Hƒø%üÿÿH‰ÓHƒø†Š   HÿÃH‰$è    H‹œ$à   H‹„$è   H‰ÙHƒøv^HÿÃ¶+@ˆl$GH‰ËHƒøvCHÿÃH‰$è    H‹œ$à   H‹„$è   H‰ÚHƒøvHÿÃ¶l$GHÍ€   @ˆ+é£ûÿÿè    è    è    è    è    è    è    è    1íéºúÿÿè    è    è    è    è    é$÷ÿÿ      l
+  *runtime.racefuncenter   Ş  tgo.string."crypto/rand: prime size must be at least 2-bit"   ¸  .type.errors.errorString   Ê
+  "runtime.newobject   ö
+  "runtime.racewrite   º 6runtime.writeBarrierEnabled   ü  Bgo.itab.*errors.errorString.error   „
+  (runtime.racefuncexit   ¢  0type.*errors.errorString   ¸  type.error   Ğ  Bgo.itab.*errors.errorString.error   ä
+   runtime.typ2Itab   
+  .runtime.writebarrierptr   ¶  type.[]uint8   Ü
+  "runtime.makeslice   ¸  "type.math/big.Int   Ê
+  "runtime.newobject   Ğ
+
+  io.ReadFull   ²
+  (runtime.racefuncexit   ‚
+   runtime.raceread   ì
+  "runtime.racewrite   ¶
+   runtime.raceread    
+  "runtime.racewrite   î
+   runtime.raceread   î
+  "runtime.racewrite   š
+  0math/big.(*Int).SetBytes   ¨  *"".smallPrimesProduct   º
+   runtime.raceread   ú  *"".smallPrimesProduct   
+  &math/big.(*Int).Mod   Ä
+   runtime.raceread   š  "".smallPrimes   ¬
+   runtime.raceread   º  "".smallPrimes   È "".smallPrimes   Ö  "".smallPrimes   Ú
+   runtime.raceread   â
+  2math/big.(*Int).SetUint64   ¨
+  &math/big.(*Int).Add   Ü
+  :math/big.(*Int).ProbablyPrime   ’
+  ,math/big.(*Int).BitLen   À
+  (runtime.racefuncexit   ”
+   runtime.raceread   Ô
+  $runtime.panicindex   â
+  $runtime.panicindex   ş
+  $runtime.panicindex   Œ
+  $runtime.panicindex   š
+  $runtime.panicindex   ¨
+  $runtime.panicindex   Ä
+  $runtime.panicindex   Ò
+  $runtime.panicindex   à
+  $runtime.panicindex   î
+  $runtime.panicindex   ˜
+   runtime.raceread   ‚
+  "runtime.racewrite   ” 
+   runtime.raceread   †!
+  "runtime.racewrite   ğ!
+  $runtime.panicindex   ş!
+  $runtime.panicindex   Œ"
+  $runtime.panicindex   š"
+  $runtime.panicindex   ¨"
+  $runtime.panicindex   ¶"
+  $runtime.panicindex   Ä"
+  $runtime.panicindex   Ò"
+  $runtime.panicindex   î"
+  $runtime.panicindex   ü"
+  $runtime.panicindex   Š#
+  $runtime.panicindex   ˜#
+  $runtime.panicindex   ¦#
+  0runtime.morestack_noctxt   `à  V"".autotmp_0057  type.uint8 "".autotmp_0056  type.*uint8 "".autotmp_0055  type.int "".autotmp_0054  type.int "".autotmp_0053  type.uint64 "".autotmp_0052 ?"type.math/big.Int "".autotmp_0051  type.int "".autotmp_0050  type.int "".autotmp_0049 type.int "".autotmp_0048 Ïtype.*uint8 "".autotmp_0047 ïtype.error "".autotmp_0046 ¿0type.*errors.errorString "".autotmp_0045  type.int "".autotmp_0043  type.uint64 "".autotmp_0042  type.[]uint8 "".autotmp_0040  type.int "".autotmp_0039  type.int "".autotmp_0038  type.uint8 "".autotmp_0037 ÿtype.int "".autotmp_0036  type.int "".autotmp_0035  type.uint8 "".autotmp_0034  type.int "".autotmp_0033  type.uint8 "".autotmp_0032  type.uint8 "".autotmp_0031 Ñtype.uint8 "".autotmp_0030  type.error "".autotmp_0029  $type.*math/big.Int "".autotmp_0027 otype.[]uint8 "".autotmp_0026  0type.*errors.errorString math/big.zÂ·2 Ï"type.math/big.nat math/big.xÂ·2 ï$type.*math/big.Int "".~r0 ¯type.error errors.textÂ·2 type.string "".m ¿type.uint64 "".delta ¯type.uint64 "".mod Ïtype.uint64 "".bigMod ß$type.*math/big.Int "".bytes Ÿtype.[]uint8 "".b Ÿtype.uint "".err @type.error "".p 0$type.*math/big.Int "".bits  type.int "".rand  type.io.Reader 8)à¤ßà–ßà†ßàô à Ö@)ˆ‡ 
+Õ„B	]1Wba
 
-(7w1 LgB#n
-}' T 5|6[0u7
-O1(¢l Mì_ TgclocalsÂ·96982e00b21f80ef8791652172c6f421 TgclocalsÂ·348b68ed995cbc4886749bdc3b6d4f32   :c:/go/src/crypto/rand/util.goş"".Int     eH‹%(   H‹‰    HD$øH;Awè    ëŞHìˆ   H‹œ$ˆ   H‰$è    HÇ„$°       HÇ„$¸       H‹„$    H‰D$XH‰$Hƒ$è    H‹L$XH‹iHƒı …   1ÀHƒø LH    H‹+H‰l$`H‹kH‰l$hH    H‰$H\$`H‰\$è    H\$H,$H‰ïH‰ŞH¥H¥è    H‹œ$    H‰$è    H‹\$HƒÃH‰ØHÁû?HÁë=HÃHÁûH‰\$HH‹œ$    H‰$è    H‹T$HH‹D$H‰ÃHÁø?HƒàHÃHƒãH)ÃH‰\$PHƒû u	HÇD$P   H    H‰$H‰T$H‰T$è    H‹T$H‹L$ H‹D$(H‰T$pH‰L$xH‰„$€   H    H‰$è    H‹\$H‰œ$¨   H‹œ$   H‰$H‹œ$˜   H‰\$H‹\$pH‰\$H‹\$xH‰\$H‹œ$€   H‰\$ è    H‹D$0H‹\$8H‰œ$¸   Hƒø H‰„$°   tHÇ„$¨       è    HÄˆ   ÃH‹\$pHƒ|$x †ï   H‰$è    H‹L$pH‹D$xHƒø †Ë   ¶)@ˆl$GHƒø †²   H‰$è    H‹\$pH‹D$xH‰ÚHƒø †‹   H‹L$PHÇÅ   Hƒù@suHÓåHÿÍD¶D$GL!Å@ˆ+H‹œ$¨   H‰$H‰T$H‰D$H‹œ$€   H‰\$è    H‹œ$¨   H‰$H‹œ$    H‰\$è    H‹\$Hƒû }è    HÄˆ   Ãé¡şÿÿ1íë‡è    è    è    è    H‰$è    H‹l$X¶] €û tHÇÀÿÿÿÿé?ıÿÿHÇÀ   é3ıÿÿ4      8  0runtime.morestack_noctxt   l  *runtime.racefuncenter   Ò   runtime.raceread   –  `go.string."crypto/rand: argument to Int is <= 0"   Æ  type.string   ì  runtime.convT2E   œ  runtime.gopanic   Â  ,math/big.(*Int).BitLen   ¤  ,math/big.(*Int).BitLen   ˜  type.[]uint8   ¾  "runtime.makeslice     "type.math/big.Int      "runtime.newobject   ¸  io.ReadFull   š  (runtime.racefuncexit   Ş   runtime.raceread   ¼	  "runtime.racewrite   ‚  0math/big.(*Int).SetBytes   ¾  &math/big.(*Int).Cmp   Ş  (runtime.racefuncexit   Š  $runtime.panicindex   ˜  $runtime.panicindex   ¦  $runtime.panicindex   ´  $runtime.panicindex   Ê   runtime.raceread   `  "".autotmp_0061  type.int "".autotmp_0059  type.int "".autotmp_0058 type.uint8 "".autotmp_0055  type.int "".autotmp_0054  type.int "".autotmp_0053 Otype.string math/big.xÂ·2 _$type.*math/big.Int "".bytes /type.[]uint8 "".b otype.uint "".k type.int "".err @type.error "".n 0$type.*math/big.Int "".max  $type.*math/big.Int "".rand  type.io.Reader ()ïáU Ğ bÖ)436L10	;Q
-„(. +0 6 53M+¯L1"À	 , TgclocalsÂ·c973bdb22fad3006d41b5494f2902635 TgclocalsÂ·9922ca2dc78f5d05d8806d01efda5cf5   :c:/go/src/crypto/rand/util.goş"".init  à  ŞeH‹%(   H‹‰    H;awè    ëãHƒì H‹\$ H‰$è    H    H‰$è    ¶    €û t-H    H‰$è    ¶    €ûu
-è    HƒÄ Ãè    H    H‰$è    Æ    è    è    è    è    è    H    H‰$è    H‹\$H‰$H»Né0|ù!âH‰\$è    H‹\$H‰\$H    H‰$è    H    H‰$H‹\$H‰\$è    è    H    H‰$è    Æ    è    HƒÄ Ã>      .  0runtime.morestack_noctxt   V  *runtime.racefuncenter   d  "".initdoneÂ·   v   runtime.raceread   „  "".initdoneÂ·   œ  "".initdoneÂ·   ®   runtime.raceread   ¼  "".initdoneÂ·   Ğ  (runtime.racefuncexit   ä  "runtime.throwinit   ö  "".initdoneÂ·   ˆ  "runtime.racewrite   ” "".initdoneÂ·      math/big.init   ª  syscall.init   ´  sync.init   ¾  os.init   È  io.init   Ö  "type.math/big.Int   è  "runtime.newobject   ¢  2math/big.(*Int).SetUint64   Ä  *"".smallPrimesProduct   Ö  "runtime.racewrite   ä  *"".smallPrimesProduct   Š  .runtime.writebarrierptr   ”  "".initÂ·1   ¢  "".initdoneÂ·   ´  "runtime.racewrite   À "".initdoneÂ·   Ì  (runtime.racefuncexit    @  "".autotmp_0064 $type.*math/big.Int !@O?@½? ° ’¨ÛaÜ'  *À, TgclocalsÂ·0115f8d53b75c1696444f08ad03251d9 TgclocalsÂ·e1ae6533a9e39048ba0735a2264ce16a   :c:/go/src/crypto/rand/util.goşTgclocalsÂ·a310211a5d93ca643985188646602d0e                    şTgclocalsÂ·f6a6b475cb239e459c6e992ec7bc8a66              B   ş,>go.itab.*"".rngReader.io.Reader     şTgclocalsÂ·7631dfd4f9ccf7ddc1d31dc466e1b4a8 (  (             
-    şTgclocalsÂ·73423680ca5f2d7df4fe760a82d507fb           ş,<go.itab.*os.SyscallError.error     ş>go.string."CryptAcquireContext" P  H               CryptAcquireContext    >go.string."CryptAcquireContext"   ş4go.string."CryptGenRandom" @  >               CryptGenRandom    4go.string."CryptGenRandom"   şTgclocalsÂ·909e4c44977f094d940cb0c020e6d2ab °  °
-   "              ,     ,     ,      ,                     €À    €À     À     şTgclocalsÂ·e592ea1b2d39b9f5e213b58152798333 `  `
-      
-   
-   
-   
-   
-   
-   
--  
-   
-   
-    ş,Bgo.itab.*errors.errorString.error     ştgo.string."crypto/rand: prime size must be at least 2-bit" €  ~        .       crypto/rand: prime size must be at least 2-bit    tgo.string."crypto/rand: prime size must be at least 2-bit"   şTgclocalsÂ·348b68ed995cbc4886749bdc3b6d4f32 `  `
-                                  
-   şTgclocalsÂ·96982e00b21f80ef8791652172c6f421 `  `
-         ›   ›   ›   ›     ›   ›   ›  ›   ş`go.string."crypto/rand: argument to Int is <= 0" p  j        $       crypto/rand: argument to Int is <= 0    `go.string."crypto/rand: argument to Int is <= 0"   şTgclocalsÂ·9922ca2dc78f5d05d8806d01efda5cf5 H  H                €   €       €    şTgclocalsÂ·c973bdb22fad3006d41b5494f2902635 H  H      +   +   +   +   «   «  «   şTgclocalsÂ·e1ae6533a9e39048ba0735a2264ce16a                   şTgclocalsÂ·0115f8d53b75c1696444f08ad03251d9           ş*"".Reader   type.io.Reader   ş*"".smallPrimes  0type.[]uint8 0                         """.statictmp_0062   ş**"".smallPrimesProduct  $type.*math/big.Int   ş,""".statictmp_0062  type.[15]uint8 %)+/5 ş,"".initdoneÂ·  type.uint8   ş"".ReadÂ·f              "".Read   ş0runtime.racefuncenterÂ·f              *runtime.racefuncenter   ş&runtime.racereadÂ·f               runtime.raceread   şio.ReadFullÂ·f              io.ReadFull   ş.runtime.racefuncexitÂ·f              (runtime.racefuncexit   ş,runtime.throwreturnÂ·f              &runtime.throwreturn   ş"".initÂ·1Â·f              "".initÂ·1   ş(runtime.newobjectÂ·f              "runtime.newobject   ş2runtime.racewriterangeÂ·f              ,runtime.racewriterange   ş&runtime.typ2ItabÂ·f               runtime.typ2Itab   ş(runtime.racewriteÂ·f              "runtime.racewrite   ş8runtime.writebarrierifaceÂ·f              2runtime.writebarrieriface   ş."".(*rngReader).ReadÂ·f              ("".(*rngReader).Read   ş*sync.(*Mutex).LockÂ·f              $sync.(*Mutex).Lock   ş<syscall.CryptAcquireContextÂ·f              6syscall.CryptAcquireContext   ş.sync.(*Mutex).UnlockÂ·f              (sync.(*Mutex).Unlock   ş:runtime.writebarrierstringÂ·f              4runtime.writebarrierstring   ş*runtime.panicindexÂ·f              $runtime.panicindex   ş2syscall.CryptGenRandomÂ·f              ,syscall.CryptGenRandom   ş"".PrimeÂ·f              "".Prime   ş(runtime.makesliceÂ·f              "runtime.makeslice   ş6math/big.(*Int).SetBytesÂ·f              0math/big.(*Int).SetBytes   ş,math/big.(*Int).ModÂ·f              &math/big.(*Int).Mod   ş2math/big.(*Int).Uint64Â·f              ,math/big.(*Int).Uint64   ş8math/big.(*Int).SetUint64Â·f              2math/big.(*Int).SetUint64   ş,math/big.(*Int).AddÂ·f              &math/big.(*Int).Add   ş@math/big.(*Int).ProbablyPrimeÂ·f              :math/big.(*Int).ProbablyPrime   ş2math/big.(*Int).BitLenÂ·f              ,math/big.(*Int).BitLen   ş"".IntÂ·f              "".Int   ş$runtime.convT2EÂ·f              runtime.convT2E   ş$runtime.gopanicÂ·f              runtime.gopanic   ş,math/big.(*Int).CmpÂ·f              &math/big.(*Int).Cmp   ş"".initÂ·f              "".init   ş(runtime.throwinitÂ·f              "runtime.throwinit   ş math/big.initÂ·f              math/big.init   şsyscall.initÂ·f              syscall.init   şsync.initÂ·f              sync.init   şos.initÂ·f              os.init   şio.initÂ·f              io.init   ş4runtime.writebarrierptrÂ·f              .runtime.writebarrierptr   şbruntime.gcbits.0x48844400000000000000000000000000     H„D              ş&go.string."[]uint8" 0  0               []uint8    &go.string."[]uint8"   ştype.[]uint8            ß~.8                                                                     runtime.algarray   0  bruntime.gcbits.0x48844400000000000000000000000000   P  &go.string."[]uint8"   p  *go.weak.type.*[]uint8   €  "runtime.zerovalue     type.uint8   ş6go.typelink.[]uint8/[]uint8              type.[]uint8   şbruntime.gcbits.0x88000000000000000000000000000000     ˆ                ş6go.string."*rand.rngReader" @  @               *rand.rngReader    6go.string."*rand.rngReader"   şngo.string."func(*rand.rngReader, []uint8) (int, error)" €  x        +       func(*rand.rngReader, []uint8) (int, error)    ngo.string."func(*rand.rngReader, []uint8) (int, error)"   ş\type.func(*"".rngReader, []uint8) (int, error) À  À       Á"èÜ 3                                                                                                                                             €  runtime.algarray   0  bruntime.gcbits.0x88000000000000000000000000000000   P  ngo.string."func(*rand.rngReader, []uint8) (int, error)"   p  ngo.weak.type.*func(*"".rngReader, []uint8) (int, error)   €  "runtime.zerovalue    € \type.func(*"".rngReader, []uint8) (int, error)   Ğ  \type.func(*"".rngReader, []uint8) (int, error)   €  $type.*"".rngReader     type.[]uint8      type.int   °  type.error   ş go.string."Read" 0  *               Read     go.string."Read"   şLgo.string."func([]uint8) (int, error)" `  V               func([]uint8) (int, error)    Lgo.string."func([]uint8) (int, error)"   ş>type.func([]uint8) (int, error) °  °       „N4P 3                                                                                                                                     €  runtime.algarray   0  bruntime.gcbits.0x88000000000000000000000000000000   P  Lgo.string."func([]uint8) (int, error)"   p  Pgo.weak.type.*func([]uint8) (int, error)   €  "runtime.zerovalue    € >type.func([]uint8) (int, error)   Ğ >type.func([]uint8) (int, error)   €  type.[]uint8     type.int      type.error   ş$type.*"".rngReader  Ğ  Ğ       "µX 6                                                                                                                                                          runtime.algarray   0  bruntime.gcbits.0x88000000000000000000000000000000   P  6go.string."*rand.rngReader"   p  6go.weak.type.**"".rngReader   €  "runtime.zerovalue     "type."".rngReader   `  $type.*"".rngReader   Àğ $type.*"".rngReader   ğ   go.string."Read"     >type.func([]uint8) (int, error)      \type.func(*"".rngReader, []uint8) (int, error)   °  ("".(*rngReader).Read   À  ("".(*rngReader).Read   ş^runtime.gcbits.0x000000000000000000000000000000                      ş4go.string."rand.rngReader" @  >               rand.rngReader    4go.string."rand.rngReader"   ş go.string."prov" 0  *               prov     go.string."prov"   şgo.string."mu" 0  &               mu    go.string."mu"   ş*go.string."rngReader" @  4        	       rngReader    *go.string."rngReader"   ş"type."".rngReader  °  °       –)s ™                                                                                                                                                                                                       À  runtime.algarray   0  ^runtime.gcbits.0x000000000000000000000000000000   P  4go.string."rand.rngReader"   p  $type.*"".rngReader   €  "runtime.zerovalue   À "type."".rngReader   À   go.string."prov"   Ğ  "go.importpath."".   à  &type.syscall.Handle     go.string."mu"      "go.importpath."".   °  type.sync.Mutex   `à "type."".rngReader   à  *go.string."rngReader"   ğ  "go.importpath."".   €° "type."".rngReader   ş*go.string."[15]uint8" @  4        	       [15]uint8    *go.string."[15]uint8"   ştype.[15]uint8 À  À       Ñµ( ‘                                                                                   runtime.algarray   0  ^runtime.gcbits.0x000000000000000000000000000000   P  *go.string."[15]uint8"   p  .go.weak.type.*[15]uint8   €  "runtime.zerovalue     type.uint8      type.[]uint8   ş>go.typelink.[15]uint8/[15]uint8              type.[15]uint8   ş go.string."sync" 0  *               sync     go.string."sync"   ş&go.importpath.sync.                        go.string."sync"   ş&go.string."runtime" 0  0               runtime    &go.string."runtime"   ş,go.importpath.runtime.                       &go.string."runtime"   ş$go.string."errors" 0  .               errors    $go.string."errors"   ş*go.importpath.errors.                       $go.string."errors"   şgo.string."io" 0  &               io    go.string."io"   ş"go.importpath.io.                       go.string."io"   şgo.string."os" 0  &               os    go.string."os"   ş"go.importpath.os.                       go.string."os"   ş&go.string."syscall" 0  0               syscall    &go.string."syscall"   ş,go.importpath.syscall.                       &go.string."syscall"   ş(go.string."math/big" @  2               math/big    (go.string."math/big"   ş.go.importpath.math/big.                       (go.string."math/big"   ş"runtime.zerovalue      ÿÿgo13ld
+(:_w1#LgB?#n
+}#- \ 5o‡0|7
+ƒ1(¡tW„o* bìi TgclocalsÂ·848dc61b27c655fd2dba264a7720a861 TgclocalsÂ·6d109feac520cf76a7d7f19f57c815f2   JC:/workdir/go/src/crypto/rand/util.goş"".Int  À  ´eH‹%(   H‹‰    HD$øH;A†1  Hìˆ   H‹œ$ˆ   H‰$è    1Û1ÛH‰œ$°   H‰œ$¸   H‹„$    H‰D$XH‰$Hƒ$è    H‹L$XH‹iHƒı …¨  1ÀHƒø TH    H‰\$`HÇD$h$   H    H‰$H\$`H‰\$HÇD$    è    H\$H‹H‰$H‹KH‰L$è    H‹œ$    H‰$è    H‹\$HƒÃH‰ØHÁû?HÁë=HÃHÁûH‰\$HH‹œ$    H‰$è    H‹T$HH‹D$H‰ÃHÁø?HƒàHÃHƒãH)ÃH‰\$PHƒû u	HÇD$P   H    H‰$H‰T$H‰T$è    H‹T$H‹L$ H‹D$(H‰T$pH‰L$xH‰„$€   H    H‰$è    H‹\$H‰œ$¨   H‹œ$   H‰$H‹œ$˜   H‰\$H‹\$pH‰\$H‹\$xH‰\$H‹œ$€   H‰\$ è    H‹L$0H‹D$8H‰„$¸   H‰Œ$°   Hƒù tHÇ„$¨       è    HÄˆ   ÃH‹\$pHƒ|$x †ï   H‰$è    H‹L$pH‹D$xHƒø †Ë   ¶)@ˆl$GHƒø †²   H‰$è    H‹\$pH‹D$xH‰ÚHƒø †‹   H‹L$PHÇÅ   Hƒù@suHÓåHÿÍD¶D$GL!Å@ˆ+H‹œ$¨   H‰$H‰T$H‰D$H‹œ$€   H‰\$è    H‹œ$¨   H‰$H‹œ$    H‰\$è    H‹\$Hƒû }è    HÄˆ   Ãé¡şÿÿ1íë‡è    è    è    è    H‰$è    H‹l$X¶] €û tHÇÀÿÿÿÿé7ıÿÿHÇÀ   é+ıÿÿè    é¦üÿÿ4      f
+  *runtime.racefuncenter   Ä
+   runtime.raceread   ˆ  `go.string."crypto/rand: argument to Int is <= 0"   ²  type.string   ê
+  runtime.convT2E   
+  runtime.gopanic   Ä
+  ,math/big.(*Int).BitLen   ¦
+  ,math/big.(*Int).BitLen   š  type.[]uint8   À
+  "runtime.makeslice     "type.math/big.Int   ¢
+  "runtime.newobject   º
+  io.ReadFull   œ
+  (runtime.racefuncexit   à
+   runtime.raceread   ¾	
+  "runtime.racewrite   „
+  0math/big.(*Int).SetBytes   À
+  &math/big.(*Int).Cmp   à
+  (runtime.racefuncexit   Œ
+  $runtime.panicindex   š
+  $runtime.panicindex   ¨
+  $runtime.panicindex   ¶
+  $runtime.panicindex   Ì
+   runtime.raceread   ¢
+  0runtime.morestack_noctxt   `  "".autotmp_0069  type.int "".autotmp_0067  type.int "".autotmp_0066 type.uint8 "".autotmp_0062  type.int "".autotmp_0061  type.int "".autotmp_0060 Otype.string math/big.xÂ·2 _$type.*math/big.Int "".bytes /type.[]uint8 "".b otype.uint "".k type.int "".err @type.error "".n 0$type.*math/big.Int "".max  $type.*math/big.Int "".rand  type.io.Reader (&óád à fÖ&436T10	;Q
+„(. +/ 6 2/S-¯L1"À	 ; TgclocalsÂ·3009cae41f7892c054171fe697abe8cf TgclocalsÂ·158a8afba51975a616c31c11c54dc735   JC:/workdir/go/src/crypto/rand/util.goş"".init     eH‹%(   H‹‰    H;a†$  Hƒì H‹\$ H‰$è    H    H‰$è    ¶    €û t-H    H‰$è    ¶    €ûu
+è    HƒÄ Ãè    H    H‰$è    Æ    è    è    è    è    è    H    H‰$è    H‹\$H‰$H»Né0|ù!âH‰\$è    H‹\$H‰\$H    H‰$è    H‹\$€=     u-H‰    è    H    H‰$è    Æ    è    HƒÄ ÃH-    H‰,$H‰\$è    ëÃè    é¸şÿÿB      P
+  *runtime.racefuncenter   ^  "".initdoneÂ·   p
+   runtime.raceread   ~  "".initdoneÂ·   –  "".initdoneÂ·   ¨
+   runtime.raceread   ¶  "".initdoneÂ·   Ê
+  (runtime.racefuncexit   Ş
+  "runtime.throwinit   ğ  "".initdoneÂ·   ‚
+  "runtime.racewrite    "".initdoneÂ·   š
+  io.init   ¤
+  os.init   ®
+  sync.init   ¸
+  syscall.init   Â
+  math/big.init   Ğ  "type.math/big.Int   â
+  "runtime.newobject   œ
+  2math/big.(*Int).SetUint64   ¾  *"".smallPrimesProduct   Ğ
+  "runtime.racewrite   æ 6runtime.writeBarrierEnabled   ú  *"".smallPrimesProduct   „
+  "".init.1   ’  "".initdoneÂ·   ¤
+  "runtime.racewrite   ° "".initdoneÂ·   ¼
+  (runtime.racefuncexit   Ô  *"".smallPrimesProduct   ğ
+  .runtime.writebarrierptr   ş
+  0runtime.morestack_noctxt    @  "".autotmp_0072 $type.*math/big.Int @O?@¸?@) Ğ "’¥Û\Ü&ÛÜ  'ÀO TgclocalsÂ·69c1753bd5f81501d95132d08af04464 TgclocalsÂ·0c8aa8e80191a30eac23f1a218103f16   JC:/workdir/go/src/crypto/rand/util.goşTgclocalsÂ·c55cf99de9cdd8c8202a466952fa1a45                    şTgclocalsÂ·385909f76d6de739e72f24698b953b71              1    ş0>go.itab.*"".rngReader.io.Reader     şTgclocalsÂ·0b54e40361ced91ab254ee60980e804a (  (                 şTgclocalsÂ·7d2d5fca80364273fb07d5820a76fef4           ş0<go.itab.*os.SyscallError.error     şFgo.string.hdr."CryptAcquireContext"                       >go.string."CryptAcquireContext"   ş>go.string."CryptAcquireContext" 0  (CryptAcquireContext  ş<go.string.hdr."CryptGenRandom"                       4go.string."CryptGenRandom"   ş4go.string."CryptGenRandom"    CryptGenRandom  şTgclocalsÂ·21c30a6acdde3c2786a1f333cd766a16 `  `
+           `     !           €       şTgclocalsÂ·21a74587a0e3bf35ab964cc3397ccde9 `  `
+                        c             ş0Bgo.itab.*errors.errorString.error     ş|go.string.hdr."crypto/rand: prime size must be at least 2-bit"             .          tgo.string."crypto/rand: prime size must be at least 2-bit"   ştgo.string."crypto/rand: prime size must be at least 2-bit" `  ^crypto/rand: prime size must be at least 2-bit  şTgclocalsÂ·6d109feac520cf76a7d7f19f57c815f2 x  x          @   H                          $    şTgclocalsÂ·848dc61b27c655fd2dba264a7720a861 x  x                  ;         ;      ;   ;   ;   ;    şhgo.string.hdr."crypto/rand: argument to Int is <= 0"             $          `go.string."crypto/rand: argument to Int is <= 0"   ş`go.string."crypto/rand: argument to Int is <= 0" P  Jcrypto/rand: argument to Int is <= 0  şTgclocalsÂ·158a8afba51975a616c31c11c54dc735 H  H                              şTgclocalsÂ·3009cae41f7892c054171fe697abe8cf H  H                     ?   ?    şTgclocalsÂ·0c8aa8e80191a30eac23f1a218103f16                   şTgclocalsÂ·69c1753bd5f81501d95132d08af04464           ş."".Reader   type.io.Reader   ş."".smallPrimes  0type.[]uint8 0                         """.statictmp_0070   ş.*"".smallPrimesProduct  $type.*math/big.Int   ş0""".statictmp_0070  type.[15]uint8 %)+/5 ş0"".initdoneÂ·  type.uint8   ş"".ReadÂ·f              "".Read   ş"".init.1Â·f              "".init.1   ş."".(*rngReader).ReadÂ·f              ("".(*rngReader).Read   ş"".PrimeÂ·f              "".Prime   ş"".IntÂ·f              "".Int   ş"".initÂ·f              "".init   ş"runtime.gcbits.01    ş.go.string.hdr."[]uint8"                       &go.string."[]uint8"   ş&go.string."[]uint8"   []uint8  ştype.[]uint8                   ß~.8                                                         0   runtime.algarray   @  "runtime.gcbits.01   P  .go.string.hdr."[]uint8"   p  *go.weak.type.*[]uint8   €  "runtime.zerovalue     type.uint8   ş6go.typelink.[]uint8	[]uint8              type.[]uint8   ş>go.string.hdr."*rand.rngReader"                       6go.string."*rand.rngReader"   ş6go.string."*rand.rngReader"     *rand.rngReader  şvgo.string.hdr."func(*rand.rngReader, []uint8) (int, error)"             +          ngo.string."func(*rand.rngReader, []uint8) (int, error)"   şngo.string."func(*rand.rngReader, []uint8) (int, error)" `  Xfunc(*rand.rngReader, []uint8) (int, error)  ş\type.func(*"".rngReader, []uint8) (int, error) À  À              Á"èÜ 3                                                                                                                                    0€  runtime.algarray   @  "runtime.gcbits.01   P  vgo.string.hdr."func(*rand.rngReader, []uint8) (int, error)"   p  ngo.weak.type.*func(*"".rngReader, []uint8) (int, error)   €  "runtime.zerovalue    € \type.func(*"".rngReader, []uint8) (int, error)   Ğ  \type.func(*"".rngReader, []uint8) (int, error)   €  $type.*"".rngReader     type.[]uint8      type.int   °  type.error   şÂgo.typelink.func(*rand.rngReader, []uint8) (int, error)	func(*"".rngReader, []uint8) (int, error)              \type.func(*"".rngReader, []uint8) (int, error)   ş(go.string.hdr."Read"                        go.string."Read"   ş go.string."Read"   
+Read  şTgo.string.hdr."func([]uint8) (int, error)"                       Lgo.string."func([]uint8) (int, error)"   şLgo.string."func([]uint8) (int, error)" @  6func([]uint8) (int, error)  ş>type.func([]uint8) (int, error) °  °              „N4P 3                                                                                                                            0€  runtime.algarray   @  "runtime.gcbits.01   P  Tgo.string.hdr."func([]uint8) (int, error)"   p  Pgo.weak.type.*func([]uint8) (int, error)   €  "runtime.zerovalue    € >type.func([]uint8) (int, error)   Ğ >type.func([]uint8) (int, error)   €  type.[]uint8     type.int      type.error   ş‚go.typelink.func([]uint8) (int, error)	func([]uint8) (int, error)              >type.func([]uint8) (int, error)   ş$type.*"".rngReader  Ğ  Ğ              "µX 6                                                                                                                                              0   runtime.algarray   @  "runtime.gcbits.01   P  >go.string.hdr."*rand.rngReader"   p  6go.weak.type.**"".rngReader   €  "runtime.zerovalue     "type."".rngReader   `  $type.*"".rngReader   Àğ $type.*"".rngReader   ğ  (go.string.hdr."Read"     >type.func([]uint8) (int, error)      \type.func(*"".rngReader, []uint8) (int, error)   °  ("".(*rngReader).Read   À  ("".(*rngReader).Read   şruntime.gcbits.      ş<go.string.hdr."rand.rngReader"                       4go.string."rand.rngReader"   ş4go.string."rand.rngReader"    rand.rngReader  ş(go.string.hdr."prov"                        go.string."prov"   ş go.string."prov"   
+prov  ş6go.string.hdr."crypto/rand"                       .go.string."crypto/rand"   ş.go.string."crypto/rand"    crypto/rand  ş"go.importpath."".                       .go.string."crypto/rand"   ş$go.string.hdr."mu"                       go.string."mu"   şgo.string."mu"   mu  ş2go.string.hdr."rngReader"             	          *go.string."rngReader"   ş*go.string."rngReader"    rngReader  ş"type."".rngReader  °  °               –)s ™                                                                                                                                                                                              0À  runtime.algarray   @  runtime.gcbits.   P  <go.string.hdr."rand.rngReader"   p  $type.*"".rngReader   €  "runtime.zerovalue   À "type."".rngReader   À  (go.string.hdr."prov"   Ğ  "go.importpath."".   à  &type.syscall.Handle     $go.string.hdr."mu"      "go.importpath."".   °  type.sync.Mutex   `à "type."".rngReader   à  2go.string.hdr."rngReader"   ğ  "go.importpath."".   €° "type."".rngReader   ş type..hashfunc15                       ,runtime.memhash_varlen   ştype..eqfunc15                       .runtime.memequal_varlen   ştype..alg15                         type..hashfunc15     type..eqfunc15   ş2go.string.hdr."[15]uint8"             	          *go.string."[15]uint8"   ş*go.string."[15]uint8"    [15]uint8  ştype.[15]uint8 À  À               Ñµ( ‘                                                                       0  type..alg15   @  runtime.gcbits.   P  2go.string.hdr."[15]uint8"   p  .go.weak.type.*[15]uint8   €  "runtime.zerovalue     type.uint8      type.[]uint8   ş>go.typelink.[15]uint8	[15]uint8              type.[15]uint8   ş.go.string.hdr."runtime"                       &go.string."runtime"   ş&go.string."runtime"   runtime  ş,go.importpath.runtime.                       &go.string."runtime"   ş$go.string.hdr."io"                       go.string."io"   şgo.string."io"   io  ş"go.importpath.io.                       go.string."io"   ş,go.string.hdr."errors"                       $go.string."errors"   ş$go.string."errors"   errors  ş*go.importpath.errors.                       $go.string."errors"   ş(go.string.hdr."sync"                        go.string."sync"   ş go.string."sync"   
+sync  ş&go.importpath.sync.                        go.string."sync"   ş$go.string.hdr."os"                       go.string."os"   şgo.string."os"   os  ş"go.importpath.os.                       go.string."os"   ş.go.string.hdr."syscall"                       &go.string."syscall"   ş&go.string."syscall"   syscall  ş,go.importpath.syscall.                       &go.string."syscall"   ş0go.string.hdr."math/big"                       (go.string."math/big"   ş(go.string."math/big"    math/big  ş.go.importpath.math/big.                       (go.string."math/big"   ş"runtime.zerovalue      ÿÿgo13ld 
